@@ -14,13 +14,21 @@ This wiki outlines how the deployment pipeline is setup for the beertender robot
 
 - A docker compose file runs the software in the robot.
 
+## 2.1. Development machine setup
+
+- Once the IP address of the robot computer is identified, `/etc/hosts` is modified to contain the following line
+
+```sh
+192.168.1.89     beertender
+```
+
 ## 2.1. How to setup docker registry?
 
-- Once docker is installed in the robot (remote machine), a file with the name `daemon.json` is created with the following content in the local machine in `/etc/docker`. This will allow the local machine to recognize the remote machine's docker registry as insecure and will allow HTTP requests.
+- Once docker is installed in the robot (remote machine), a file with the name `daemon.json` is created with the following content in the local machine in `/etc/docker`. This will allow the local machine to recognize the remote machine's docker registry as insecure and will allow HTTP requests. In this case, the remote machine's hostname is beertender.
 
 ```sh
 {
-  "insecure-registries" : ["<hostIPaddress/hostname>:5000"]
+  "insecure-registries" : ["beertender:5000"]
 }
 ```
 
@@ -45,7 +53,7 @@ beertender --build
 
 ```sh
 source $HOME/beertender_robot/tools/setup.sh
-beertender --build <hostname>
+beertender --push beertender
 ```
 
 
