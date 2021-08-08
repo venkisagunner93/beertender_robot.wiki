@@ -22,7 +22,7 @@ This wiki outlines how the deployment pipeline is setup for the beertender robot
 192.168.1.89     beertender
 ```
 
-## 2.1. How to setup docker registry?
+## 2.2. How to setup docker registry?
 
 - Once docker is installed in the robot (remote machine), a file with the name `daemon.json` is created with the following content in the local machine in `/etc/docker`. This will allow the local machine to recognize the remote machine's docker registry as insecure and will allow HTTP requests. In this case, the remote machine's hostname is beertender.
 
@@ -38,7 +38,7 @@ This wiki outlines how the deployment pipeline is setup for the beertender robot
 docker run -d -p 5000:5000 --restart=always --name registry registry:2
 ```
 
-## 2.2. How image is deployed?
+## 2.3. How image is deployed?
 
 - A python wrapper in `beertender_robot/tools` is written to wrap around the bash commands using `system()` call.
 
