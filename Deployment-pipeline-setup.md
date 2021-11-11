@@ -56,4 +56,12 @@ source $HOME/beertender_robot/tools/setup.sh
 beertender --push beertender
 ```
 
+## 2.4. How to setup docker-compose?
+
+Run the following two commands in the target machine after installing docker, to setup docker-compose. The reason for doing this workaround is normal docker-compose does not run on `arm` targets.
+
+```
+sudo curl -L --fail https://raw.githubusercontent.com/linuxserver/docker-docker-compose/master/run.sh -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+```
 
